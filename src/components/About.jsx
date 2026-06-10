@@ -5,10 +5,13 @@ export default function About() {
 
       <div className="space-y-4 text-[#0F172A]/70 text-[0.95rem] leading-[1.75]">
         <p>
-          Currently working as a <span className="font-semibold text-[#0F172A]">Software QA Tester at PT Bank Mandiri</span>, and very open to new opportunities — not limited to QA, but also roles in software development, business analysis, or any position where analytical thinking and technical skills add value. With a strong background as a QA Tester, I have solid experience in enterprise banking system testing within Agile SDLC environments. I am skilled in functional testing, regression testing, UAT, beta testing, and end-to-end validation across web- and tablet-based applications.
+          Hi there! I'm currently ensuring system reliability as a <span className="font-semibold text-[#0F172A]">Software QA Tester at PT Bank Mandiri</span>. My day-to-day involves diving deep into banking systems within an Agile setup. I actively handle stress testing workflows, run UATs, and collaborate closely with developers to squash defects before they impact the business.
         </p>
         <p>
-          Experienced in validating business workflows, identifying defects, and collaborating with developers and stakeholders to ensure system quality and business process compliance. Strong analytical and problem-solving skills with a growing interest in QA Automation and System Analysis.
+          Beyond just logging bugs, I focus on validating business workflows and working across teams to ensure technical compliance and system excellence. But my curiosity doesn't stop there—with a keen interest in QA Automation and System Analysis, I love seeing how all the technical pieces fit together.
+        </p>
+        <p>
+          I'm currently looking for my next challenge. Whether it's stepping into a software development role, tackling business analysis, or continuing to elevate software quality, I’m ready to bring my analytical mindset and problem-solving skills to the table.
         </p>
       </div>
     </section>
