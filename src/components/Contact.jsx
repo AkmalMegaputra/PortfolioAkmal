@@ -1,6 +1,34 @@
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiPhone } from 'react-icons/fi';
+import { useState } from 'react';
 
 export default function Contact() {
+  const [result, setResult] = useState("");
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    setResult("Sending...");
+    const formData = new FormData(event.target);
+
+    // KUNCI WEB3FORMS (Nanti diganti dengan key Anda)
+    formData.append("access_key", "1940f2e0-a948-4b5b-b7f9-6ac7c9d91ab3");
+
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      setResult("Message sent successfully!");
+      event.target.reset();
+      setTimeout(() => setResult(""), 5000); // Hapus pesan sukses setelah 5 detik
+    } else {
+      console.log("Error", data);
+      setResult(data.message);
+    }
+  };
+
   return (
     <section id="contact">
       <p className="section-label">Contact</p>
@@ -9,7 +37,7 @@ export default function Contact() {
         Let's work together.
       </h2>
       <p className="text-[0.9rem] text-[#0F172A]/70 leading-relaxed mb-10 max-w-sm">
-        Currently open to new opportunities in QA, full-stack development, or both. Feel free to reach out — I'd love to connect.
+        I am currently open to new opportunities in QA, software development, or roles that bridge both worlds. Feel free to reach out to discuss how we can collaborate, or simply connect to share ideas.
       </p>
 
       {/* Quick contact info */}
@@ -28,12 +56,14 @@ export default function Contact() {
         </a>
       </div>
 
-      <form className="space-y-6">
+      <form className="space-y-6" onSubmit={onSubmit}>
         <div className="grid grid-cols-2 gap-5">
           <div className="flex flex-col gap-1.5">
             <label className="text-[0.7rem] font-semibold uppercase tracking-wider text-[#0F172A]/45">Name</label>
             <input
               type="text"
+              name="name"
+              required
               className="bg-transparent border-b border-[#0F172A]/15 py-2 text-[0.9rem] text-[#0F172A] placeholder:text-[#0F172A]/30 focus:outline-none focus:border-[#0284C7] transition-colors"
               placeholder="Your name"
             />
@@ -42,6 +72,8 @@ export default function Contact() {
             <label className="text-[0.7rem] font-semibold uppercase tracking-wider text-[#0F172A]/45">Email</label>
             <input
               type="email"
+              name="email"
+              required
               className="bg-transparent border-b border-[#0F172A]/15 py-2 text-[0.9rem] text-[#0F172A] placeholder:text-[#0F172A]/30 focus:outline-none focus:border-[#0284C7] transition-colors"
               placeholder="your@email.com"
             />
@@ -50,16 +82,19 @@ export default function Contact() {
         <div className="flex flex-col gap-1.5">
           <label className="text-[0.7rem] font-semibold uppercase tracking-wider text-[#0F172A]/45">Message</label>
           <textarea
+            name="message"
+            required
             rows="4"
             className="bg-transparent border-b border-[#0F172A]/15 py-2 text-[0.9rem] text-[#0F172A] placeholder:text-[#0F172A]/30 focus:outline-none focus:border-[#0284C7] transition-colors resize-none"
             placeholder="Tell me about the opportunity..."
           ></textarea>
         </div>
         <button
-          type="button"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#0284C7] px-5 py-2.5 rounded-md hover:bg-[#0F172A] transition-colors"
+          type="submit"
+          className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#0284C7] px-5 py-2.5 rounded-md hover:bg-[#0F172A] transition-colors disabled:opacity-70 disabled:cursor-not-allowed min-w-[160px]"
+          disabled={result === "Sending..."}
         >
-          Send Message <FiArrowUpRight size={16} />
+          {result ? result : <>Send Message <FiArrowUpRight size={16} /></>}
         </button>
       </form>
 

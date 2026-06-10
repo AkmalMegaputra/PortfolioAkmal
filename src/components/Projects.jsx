@@ -6,7 +6,7 @@ const projectsData = [
   {
     title: 'NBDS Banking QA — Bank Mandiri',
     role: 'Software QA Tester',
-    period: 'Mar 2026 — Present',
+    period: '2026',
     desc: 'End-to-end QA for the New Branch Delivery System (NBDS), covering functional testing, UAT, regression, BVT, TVT, and production validation for Closing Epic modules.',
     images: [
       'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
@@ -17,7 +17,7 @@ const projectsData = [
   {
     title: 'SplitGo: AI-Powered Split Bill App',
     role: 'Mobile App Developer',
-    period: 'Jun 2026 — Present',
+    period: '2026',
     desc: 'An intelligent mobile application built with Flutter and Firebase. Features AI-powered receipt scanning using Google Generative AI (Gemini OCR) for automatic item extraction, secure authentication, real-time database with Firestore, and QR code integration for seamless payment sharing.',
     images: [
       '/splitgo1.png',
@@ -29,7 +29,7 @@ const projectsData = [
   {
     title: 'Web-Based Geographic Information System',
     role: 'Full-Stack Developer',
-    period: 'Feb 2025 — Jul 2025',
+    period: '2025',
     desc: 'Developed a GIS platform to visualize green open space distribution across 30 districts in Bandung City. Applied K-Means clustering with KNIME and built with MERN stack using Extreme Programming methodology.',
     images: [
       'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80',
@@ -40,7 +40,7 @@ const projectsData = [
   {
     title: 'Zero Waste Market',
     role: 'Frontend Developer',
-    period: 'Mar 2025 — Jun 2025',
+    period: '2025',
     desc: 'Sustainability-focused e-commerce platform supporting buying, selling, donating, and bartering of items. Built with MERN stack, with a focus on API integration and UI consistency.',
     images: [
       '/zerowaste.png',
